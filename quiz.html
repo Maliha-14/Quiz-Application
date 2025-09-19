@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+    .quiz-container {
+      width: 400px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .quiz-container h2 {
+      margin-bottom: 20px;
+    }
+    .option {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      background: #eee;
+      border-radius: 5px;
+      cursor: pointer;
+     transition: background-color 0.3s ease;
+    }
+    .option:hover {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container" id="quiz">
+    <h2 id="question">Question text</h2>
+    <div id="options"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Full form of HTML?",
+        options: [
+          "Hyper Text Makeup Language",
+          "Hyperlinks and Text Markup Language",
+          "Hyper Text Markup Language",
+          "Home Tool Markup Language"
+        ],
+        correct: "Hyper Text Markup Language"
+      },
+      {
+        question: "Which language runs inside the browser?",
+        options: ["Python", "C++", "JavaScript", "PHP"],
+        correct: "JavaScript"
+      },
+      {
+        question: "Full form of CSS?",
+        options: [
+          "Creative Style Sheets",
+          "Colorful Style Sheets",
+          "Cascading Style Sheets",
+          "Computer Style Sheets"
+        ],
+        correct: "Cascading Style Sheets"
+      },
+      {
+        question: "Which language defines the structure of a website?",
+        options: ["CSS", "HTML", "JavaScript", "Python"],
+        correct: "HTML"
+      },
+      {
+        question: "How many core languages are used to become a frontend developer?",
+        options: ["2", "3", "4", "5"],
+        correct: "3"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+
+      let optionsHTML = "";
+      q.options.forEach(option => {
+        optionsHTML += `<div class="option" onclick="selectAnswer(this)">${option}</div>`;
+      });
+      document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function selectAnswer(element) {
+      const selected = element.innerText;
+      const correct = quizData[currentQuestion].correct;
+
+      if (selected === correct) {
+        score++;
+        element.style.background = "lightgreen";
+      } else {
+        element.style.background = "salmon";
+      }
+
+      // Disable clicking while waiting
+      document.querySelectorAll(".option").forEach(opt => opt.style.pointerEvents = "none");
+
+      // Move to next after 1 second
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+          loadQuestion();
+        } else {
+          document.getElementById("quiz").innerHTML =
+            `<h2>You scored ${score} out of ${quizData.length} </h2>`;
+        }
+      }, 1000);
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
